@@ -4,32 +4,62 @@ export function config(ctx: IPicGo): IPluginConfig[] {
   let userConfig = ctx.getConfig<MyPluginConfig>('picBed.custom-uploader')
   if (!userConfig) {
     userConfig = {
-      foo: '',
-      bar: ''
+      uploadUrl: '',
+      token: '',
+      tokenHeader: 'Authorization',
+      fileField: 'file',
+      responseUrlPath: 'data.url',
     }
   }
 
   return [
     {
-      name: 'foo',
+      name: 'uploadUrl',
       type: 'input',
-      default: userConfig.foo,
+      default: userConfig.uploadUrl,
       required: true,
-      message: 'foo placeholder',
-      alias: 'Foo'
+      message: '上传接口地址（如 https://your.domain/api/upload）',
+      alias: '上传地址',
     },
     {
-      name: 'bar',
+      name: 'token',
       type: 'input',
-      default: userConfig.bar,
+      default: userConfig.token,
+      required: false,
+      message: '认证 Token（可选）',
+      alias: 'Token',
+    },
+    {
+      name: 'tokenHeader',
+      type: 'input',
+      default: userConfig.tokenHeader || 'Authorization',
+      required: false,
+      message: 'Token 请求头名称（默认 Authorization）',
+      alias: 'Token 请求头',
+    },
+    {
+      name: 'fileField',
+      type: 'input',
+      default: userConfig.fileField || 'file',
+      required: false,
+      message: '文件字段名（默认 file）',
+      alias: '文件字段名',
+    },
+    {
+      name: 'responseUrlPath',
+      type: 'input',
+      default: userConfig.responseUrlPath || 'data.url',
       required: true,
-      message: 'bar placeholder',
-      alias: 'Bar'
-    }
+      message: '响应中图片 URL 的路径，支持点号取值（如 data.url 或 url）',
+      alias: '响应 URL 路径',
+    },
   ]
 }
 
 export interface MyPluginConfig {
-  foo: string
-  bar: string
+  uploadUrl: string
+  token: string
+  tokenHeader: string
+  fileField: string
+  responseUrlPath: string
 }

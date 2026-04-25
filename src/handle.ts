@@ -5,38 +5,27 @@ import { useUploader } from './upload'
 export async function handle(ctx: IPicGo) {
   const userConfig: MyPluginConfig = ctx.getConfig('picBed.custom-uploader')
   if (!userConfig) {
-    throw new Error('Can\'t find uploader config')
+    throw new Error('未找到上传配置，请先配置自定义上传插件')
   }
 
-  const input = ctx.input
   const output = ctx.output
-
   const { upload } = useUploader(ctx)
 
-  for (const i in input) {
-    const localPath = input[i]
-
-    await upload(localPath)
-      .then((path) => {
-        output[i].url = path
-        output[i].imgUrl = path
+  for (const imgInfo of output) {
+    await upload(imgInfo)
+      .then((url) => {
+        imgInfo.url = url
+        imgInfo.imgUrl = url
       })
-      .catch((err) => {
-        ctx.log.error(`ERROR: ${err.message}`)
-
+      .catch((err: Error) => {
+        ctx.log.error(`[custom-uploader] ERROR: ${err.message}`)
         ctx.emit('notification', {
-          title: 'ERROR',
+          title: '上传失败',
           body: err.message,
-          text: ''
+          text: '',
         })
       })
   }
-
-  ctx.emit('notification', {
-    title: 'SUCCESS',
-    body: 'Upload success',
-    text: ''
-  })
 
   return ctx
 }

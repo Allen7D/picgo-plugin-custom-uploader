@@ -7,6 +7,13 @@ settings:
 importers:
 
   .:
+    dependencies:
+      axios:
+        specifier: ^1.9.0
+        version: 1.15.2
+      form-data:
+        specifier: ^4.0.2
+        version: 4.0.5
     devDependencies:
       '@antfu/eslint-config':
         specifier: ^4.13.0
