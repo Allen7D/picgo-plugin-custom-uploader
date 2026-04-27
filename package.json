@@ -1,8 +1,8 @@
 {
   "name": "picgo-plugin-custom-uploader",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "packageManager": "pnpm@10.10.0",
-  "description": "自定义后端接口上传",
+  "description": "自定义接口上传",
   "author": "Allen7D",
   "license": "MIT",
   "homepage": "https://github.com/picgo-plugin-custom-uploader#readme",

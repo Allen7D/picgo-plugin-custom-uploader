@@ -5,8 +5,8 @@ export function config(ctx: IPicGo): IPluginConfig[] {
   if (!userConfig) {
     userConfig = {
       uploadUrl: '',
-      token: '',
       tokenHeader: 'Authorization',
+      token: '',
       fileField: 'file',
       responseUrlPath: 'data.url',
     }
@@ -22,20 +22,20 @@ export function config(ctx: IPicGo): IPluginConfig[] {
       alias: '上传地址',
     },
     {
-      name: 'token',
-      type: 'input',
-      default: userConfig.token,
-      required: false,
-      message: '认证 Token（可选）',
-      alias: 'Token',
-    },
-    {
       name: 'tokenHeader',
       type: 'input',
       default: userConfig.tokenHeader || 'Authorization',
       required: false,
       message: 'Token 请求头名称（默认 Authorization）',
       alias: 'Token 请求头',
+    },
+    {
+      name: 'token',
+      type: 'input',
+      default: userConfig.token,
+      required: false,
+      message: '认证 Token（可选）',
+      alias: 'Token 值',
     },
     {
       name: 'fileField',
@@ -58,8 +58,8 @@ export function config(ctx: IPicGo): IPluginConfig[] {
 
 export interface MyPluginConfig {
   uploadUrl: string
-  token: string
   tokenHeader: string
+  token: string
   fileField: string
   responseUrlPath: string
 }
